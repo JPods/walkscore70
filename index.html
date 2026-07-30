@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walk Score 70 — The Fiscal Threshold for Cities</title>
+<meta name="description" content="Below Walk Score 70: cities lose $6,000 per acre per year. Above 70: cities gain $90,000 per acre. The threshold between fiscal drain and fiscal health.">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1a1a1a; line-height: 1.7; background: #fafafa; }
+a { color: #2563eb; text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+.container p { margin-bottom: 16px; }
+.container ul, .container ol { margin: 12px 0 12px 40px; }
+.container li { margin-bottom: 8px; font-size: 1.05em; color: #4a4a4a; }
+
+.hero { background: linear-gradient(160deg, #0a1020 0%, #1a2a4a 40%, #2563eb 100%); color: #fff; text-align: center; padding: 72px 24px 56px; }
+.hero h1 { font-size: 2.8em; font-weight: 700; margin-bottom: 12px; line-height: 1.15; }
+.hero h1 span { color: #60a5fa; }
+.hero .tagline { font-size: 1.15em; font-weight: 300; color: rgba(255,255,255,0.8); max-width: 680px; margin: 0 auto 24px; }
+
+.hero .threshold { display: flex; justify-content: center; gap: 48px; flex-wrap: wrap; margin-top: 28px; }
+.hero .threshold .side { text-align: center; }
+.hero .threshold .big { font-size: 2.8em; font-weight: 700; line-height: 1; }
+.hero .threshold .big.red { color: #ef4444; }
+.hero .threshold .big.green { color: #4ade80; }
+.hero .threshold .lbl { font-size: 0.85em; color: rgba(255,255,255,0.6); margin-top: 4px; }
+.hero .threshold .vs { font-size: 1.4em; color: rgba(255,255,255,0.3); align-self: center; font-weight: 700; }
+
+section { padding: 48px 0; border-bottom: 1px solid #e0e0e0; }
+section:last-of-type { border-bottom: none; }
+section h2 { font-size: 1.7em; font-weight: 400; color: #0a1020; margin-bottom: 14px; }
+section h2 span { color: #2563eb; }
+section p.lead { font-size: 1.05em; color: #4a4a4a; max-width: 720px; margin-bottom: 24px; }
+
+.quote-block { background: #eff6ff; border-left: 4px solid #2563eb; padding: 24px 32px; margin: 28px 0; border-radius: 0 8px 8px 0; }
+.quote-block p { font-style: italic; font-family: Georgia, serif; font-size: 1.1em; color: #1a1a1a; margin-bottom: 8px; }
+.quote-block .attr { font-style: normal; font-size: 0.9em; color: #6a6a7a; }
+
+.parallel { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+.card { border-radius: 10px; padding: 24px; }
+.card-red { background: #fef2f2; }
+.card-red h3 { color: #dc2626; }
+.card-green { background: #f0fdf4; }
+.card-green h3 { color: #16a34a; }
+.card-blue { background: #eff6ff; }
+.card-blue h3 { color: #2563eb; }
+.card-dark { background: #0a1020; color: #ccc; }
+.card-dark h3 { color: #60a5fa; }
+.card h3 { font-size: 1.1em; font-weight: 600; margin-bottom: 8px; }
+.card p { font-size: 0.93em; line-height: 1.6; }
+
+.stats { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin: 28px 0; }
+.stat { text-align: center; }
+.stat .number { font-size: 2em; font-weight: 700; }
+.stat .number.red { color: #dc2626; }
+.stat .number.green { color: #16a34a; }
+.stat .number.blue { color: #2563eb; }
+.stat .label { font-size: 0.8em; color: #6a6a7a; margin-top: 4px; }
+
+.comp-table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+.comp-table th { text-align: left; padding: 12px 14px; font-size: 0.8em; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #2563eb; border-bottom: 2px solid #2563eb; }
+.comp-table td { padding: 10px 14px; font-size: 0.95em; border-bottom: 1px solid #eee; }
+.comp-table td:nth-child(2), .comp-table td:nth-child(3) { text-align: right; font-family: Georgia, serif; font-weight: 700; }
+.comp-table tr.highlight td { background: #f0fdf4; }
+.comp-table tr.danger td { background: #fef2f2; }
+
+.cta-section { background: linear-gradient(160deg, #0a1020 0%, #1a2a4a 40%, #2563eb 100%); color: #fff; text-align: center; border-bottom: none; }
+.cta-section h2 { color: #fff; }
+.cta-section p.lead { color: rgba(255,255,255,0.8); margin: 0 auto 28px; }
+.cta-links { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-primary { background: #fff; color: #0a1020; padding: 14px 32px; border-radius: 6px; font-weight: 600; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.15); transition: transform 0.15s; }
+.btn-primary:hover { transform: translateY(-2px); text-decoration: none; }
+.btn-secondary { background: transparent; color: #fff; padding: 14px 32px; border-radius: 6px; font-weight: 500; border: 2px solid rgba(255,255,255,0.4); text-decoration: none; }
+.btn-secondary:hover { opacity: 0.85; text-decoration: none; }
+
+footer { background: #0a1020; color: #6a7a8a; text-align: center; padding: 36px 24px; }
+footer .footer-links a { color: #60a5fa; margin: 0 10px; font-size: 0.9em; }
+footer .copyright { font-size: 0.8em; margin-top: 12px; }
+
+@media (max-width: 700px) { .hero h1 { font-size: 2em; } .parallel { grid-template-columns: 1fr; } .hero .threshold { gap: 24px; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <h1>Walk Score <span>70</span></h1>
+    <p class="tagline">The fiscal threshold. Below 70, cities lose money on every acre. Above 70, cities generate wealth. One number separates fiscal drain from fiscal health.</p>
+    <div class="threshold">
+      <div class="side">
+        <div class="big red">&minus;$6,000</div>
+        <div class="lbl">Per acre / year<br>Below Walk Score 70</div>
+      </div>
+      <div class="vs">vs</div>
+      <div class="side">
+        <div class="big green">+$90,000</div>
+        <div class="lbl">Per acre / year<br>Above Walk Score 70</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="container">
+    <h2>The <span>Threshold</span></h2>
+    <p class="lead">Walk Score measures walkability on a 0-100 scale. At 70, a fundamental fiscal shift occurs. Below 70, infrastructure costs exceed tax revenue — every acre is a net drain. Above 70, tax revenue exceeds costs — every acre generates wealth.</p>
+
+    <div class="parallel">
+      <div class="card card-red">
+        <h3>Below 70 — Fiscal Drain</h3>
+        <p><strong>&minus;$6,000 per acre per year.</strong> Car-dependent sprawl. Wide roads, parking lots, low-density retail. Property tax per acre: ~$1,500. Sales tax per acre: ~$2,500. But infrastructure service costs: ~$6,500/acre. The math doesn't work. Every acre costs more to maintain than it generates in tax revenue.</p>
+      </div>
+      <div class="card card-green">
+        <h3>Above 70 — Fiscal Health</h3>
+        <p><strong>+$90,000 per acre per year.</strong> Walkable commercial districts. Mixed-use, high-density, pedestrian-friendly. Property tax per acre: ~$25,500. Sales tax per acre: ~$150,000. Service costs: ~$15,000/acre. Net: +$160,500/acre. Only 1.2% of American cities are walkable — yet that 1.2% generates 20% of GDP.</p>
+      </div>
+    </div>
+
+    <div class="quote-block">
+      <p>The fiscal argument for walkability is not about lifestyle preferences. It is about math. Car-centric development costs more to maintain than it generates in revenue. Walkable development generates more revenue than it costs. Walk Score 70 is where the line crosses.</p>
+      <div class="attr">&mdash; Data: Urban3, Strong Towns (Brainerd, MN analysis)</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>What <span>Changed</span></h2>
+    <p class="lead">Before 1956, American cities were walkable. The Federal-Aid Highway Act changed the geometry of cities from pedestrian-scale to automobile-scale. The consequences are measurable.</p>
+
+    <div class="parallel">
+      <div class="card card-blue">
+        <h3>Children Walking to School</h3>
+        <p><strong>1956:</strong> 48% of children walked or biked to school.<br>
+        <strong>Today:</strong> 13%.<br><br>
+        The streets that were safe enough for children to walk became highways. School busing costs $1,200+ per pupil annually — $26 billion total U.S. spend — to transport children past the streets that used to be safe enough to walk.</p>
+      </div>
+      <div class="card card-dark">
+        <h3>Childhood Obesity</h3>
+        <p><strong>1963:</strong> 1 in 25 children obese.<br>
+        <strong>Today:</strong> 1 in 5 children obese.<br><br>
+        When children stopped walking to school, they stopped moving. The obesity epidemic tracks the decline in walkability. The infrastructure that makes walking dangerous makes children fat.</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="number red">48% &rarr; 13%</div><div class="label">Children walking/biking<br>to school</div></div>
+      <div class="stat"><div class="number red">1 in 25 &rarr; 1 in 5</div><div class="label">Childhood<br>obesity</div></div>
+      <div class="stat"><div class="number red">$26B</div><div class="label">Annual school<br>busing cost</div></div>
+      <div class="stat"><div class="number red">D+</div><div class="label">ASCE infrastructure<br>grade</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>The <span>Numbers</span></h2>
+    <p class="lead">Walkable acres versus car-centric acres — same city, same tax code, radically different fiscal outcomes.</p>
+
+    <table class="comp-table">
+      <thead>
+        <tr><th>Metric</th><th>Car-Centric<br>(Walk Score &lt;70)</th><th>Walkable<br>(Walk Score 70+)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Walk Score</td><td>35</td><td>75</td></tr>
+        <tr><td>% of county land</td><td>96.4%</td><td>0.7%</td></tr>
+        <tr class="danger"><td>Property tax / acre</td><td>$1,500</td><td>$25,500</td></tr>
+        <tr class="danger"><td>Sales tax / acre</td><td>$2,500</td><td>$150,000</td></tr>
+        <tr><td>Total tax / acre</td><td>$4,000</td><td>$175,500</td></tr>
+        <tr><td>Service cost / acre</td><td>$6,500</td><td>$15,000</td></tr>
+        <tr class="highlight"><td><strong>Net / acre</strong></td><td><strong>&minus;$2,500</strong></td><td><strong>+$160,500</strong></td></tr>
+        <tr class="highlight"><td><strong>Net total</strong></td><td><strong>&minus;$879,500,000</strong></td><td><strong>+$401,250,000</strong></td></tr>
+      </tbody>
+    </table>
+
+    <div class="quote-block">
+      <p>96.4% of the land in a typical county is car-centric — and it loses $879 million per year. 0.7% of the land is walkable — and it generates $401 million per year. The walkable fraction subsidizes the car-centric majority. Walk Score 70 is the line between the subsidy and the surplus.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2>How to Get to <span>70</span></h2>
+    <p class="lead">JPods provides the Middle Mile that makes walkability possible everywhere — not just downtown. Solar-powered guideways above the streets connect neighborhoods. Last-mile walking and biking become the natural choice.</p>
+
+    <div class="parallel">
+      <div class="card card-green">
+        <h3>Middle Mile — JPods</h3>
+        <p>Station-to-station, neighborhood-to-neighborhood. 500 kg pods on demand. About 1 mile of guideways per 14 miles of roads. When every point in the city is within a 15-minute walk or 7-minute bike ride of a station, Walk Score crosses 70.</p>
+      </div>
+      <div class="card card-green">
+        <h3>Last Mile — Walking &amp; Biking</h3>
+        <p>When the Middle Mile exists, walking and biking aren't exercise — they're transportation. The station density determines the Walk Score. More doors, not bigger doors. 50 small stations serve a city better than 5 large ones.</p>
+      </div>
+    </div>
+
+    <div class="parallel">
+      <div class="card card-blue">
+        <h3>The Fiscal Result</h3>
+        <p>Converting car-centric acres to walkable acres is the single highest-return infrastructure investment a city can make. Every acre that crosses the Walk Score 70 threshold shifts from &minus;$2,500/year to +$160,500/year. A JPods network privately funds the conversion — the city provides rights-of-way and receives 5% of gross revenues plus the tax windfall from converted land.</p>
+      </div>
+      <div class="card card-dark">
+        <h3>5x5 Free Market</h3>
+        <p>Privately funded networks 5&times; more efficient than roads, paying 5% of gross revenues for rights-of-way. No taxpayer money. Every injury subject to jury review. The regulatory framework that makes Walk Score 70 achievable without government debt. <a href="https://5x5freemarket.com" style="color:#60a5fa;">Learn more &rarr;</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>What's Your City's <span style="color: #60a5fa;">Walk Score</span>?</h2>
+    <p class="lead">Check your city's Walk Score. If it's below 70, your city is losing money on every acre. The tools to fix it are free.</p>
+    <div class="cta-links">
+      <a href="https://personalizetransit.com" class="btn-primary">Personalize Transit</a>
+      <a href="https://meshmobility.com" class="btn-secondary">Design a Network</a>
+      <a href="https://5x5freemarket.com" class="btn-secondary">5x5 Free Market</a>
+      <a href="https://cityroadkills.com" class="btn-secondary">Stop the Roadkill</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-links">
+      <a href="https://jpods.com">JPods</a>
+      <a href="https://physicalinternet.com">Physical Internet&reg;</a>
+      <a href="https://5x5freemarket.com">5x5 Free Market</a>
+      <a href="https://cityroadkills.com">CityRoadkills</a>
+      <a href="https://meshmobility.com">MeshMobility</a>
+      <a href="https://personalizetransit.com">Personalize Transit</a>
+      <a href="https://primelawofnetworks.com">Prime Law</a>
+    </div>
+    <div class="copyright">&copy; 2026 JPods, LLC. Walk Score 70 — where the math changes.</div>
+  </div>
+</footer>
+
+</body>
+</html>
